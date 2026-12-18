@@ -1,6 +1,6 @@
-from fastapi.testclient import TestClient 
-# TestClient calls your FastAPI app directly
+from fastapi.testclient import TestClient
 
+# TestClient calls your FastAPI app directly
 from app.main import app
 
 client = TestClient(app)
