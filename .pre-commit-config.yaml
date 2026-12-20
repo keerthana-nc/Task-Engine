@@ -1,0 +1,21 @@
+# Checks that run on every `git commit`. If one fails, the commit is stopped.
+# Run them by hand with: pre-commit run --all-files
+repos:
+  # Ruff settings (line length, target version) are read from pyproject.toml.
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8 # keep in step with the ruff version in .venv
+    hooks:
+      - id: ruff-check # lint: unused imports, likely mistakes
+        args: [--fix]
+      - id: ruff-format # format: spacing, quotes, line breaks
+
+  # Mypy runs from .venv so it can see the real types of fastapi, pytest, etc.
+  # Its settings (strict = true) are read from pyproject.toml.
+  - repo: local
+    hooks:
+      - id: mypy
+        name: mypy
+        entry: .venv/bin/mypy app tests
+        language: system
+        types: [python] # only run when a Python file is being committed
+        pass_filenames: false # always check the whole project
