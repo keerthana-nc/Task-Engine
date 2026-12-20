@@ -1,0 +1,26 @@
+# to keep all dependencies at one place easy to replicate.
+
+[project]
+name = "task-engine"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = ["fastapi", "uvicorn"]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx", "ruff", "mypy", "pre-commit"]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.ruff]
+# a tool, not a library. {ruff, mypy, pytest - tools; libraries are used by the project and tools are used by dev's while coding } reads python code without running it, finds style problem - unused imports, variables but never create, messy spacing or blank lines, spots likely mistakes. none of those stop the code from running but fizing it cleans the code
+line-length = 88
+target-version = "py314"
+
+[tool.mypy] # a tool that checks ur type ends. eg: prrof reader for the type such as int or strings etc and check it matches with the expected type
+strict = true
+explicit_package_bases = true # name modules from the project root, so app/main.py is always "app.main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"] # which folder to look for pytests.
