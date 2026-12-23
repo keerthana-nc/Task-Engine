@@ -13,7 +13,7 @@ class TaskRequest(BaseModel):  # what the client knows
     goal: Annotated[
         str,
         StringConstraints(strip_whitespace=True, min_length=1, max_length=2000),
-    ]
+    ]  # Annotated means a str with extra rules attached.
 
 
 class TaskResponse(BaseModel):
