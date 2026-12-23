@@ -38,7 +38,7 @@ Returns `{"status": "ok"}`.
 | Field | Type | Rules |
 | --- | --- | --- |
 | `repo_url` | string | required, valid HTTP or HTTPS URL |
-| `goal` | string | required, 1 to 2000 characters |
+| `goal` | string | required, 1 to 2000 characters after leading and trailing spaces are removed |
 
 ```bash
 curl -X POST http://127.0.0.1:8000/tasks \

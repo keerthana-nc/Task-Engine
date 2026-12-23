@@ -59,6 +59,18 @@ def test_create_task_goal_too_long() -> None:
     assert r.status_code == 422
 
 
+def test_create_task_goal_only_spaces() -> None:
+    r = client.post(
+        "/tasks",
+        json={
+            "repo_url": "https://github.com/example/project",
+            "goal": "   ",
+        },
+    )
+
+    assert r.status_code == 422
+
+
 def test_create_task_missing_goal() -> None:
     r = client.post(
         "/tasks",
