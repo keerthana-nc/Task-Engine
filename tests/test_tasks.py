@@ -1,10 +1,6 @@
 # test task -> commit -> PR -> phase 1 done.
 
-from fastapi.testclient import TestClient
-
-from app.main import app
-
-client = TestClient(app)
+from uuid import UUID
 
 from fastapi.testclient import TestClient
 
@@ -24,7 +20,7 @@ def test_create_task() -> None:
 
     assert r.status_code == 202
     assert r.json()["status"] == "queued"
-    assert "task_id" in r.json()
+    UUID(r.json()["task_id"])  # raises ValueError if it is not a valid UUID
 
 
 def test_create_task_invalid_url() -> None:
@@ -45,6 +41,18 @@ def test_create_task_empty_goal() -> None:
         json={
             "repo_url": "https://github.com/example/project",
             "goal": "",
+        },
+    )
+
+    assert r.status_code == 422
+
+
+def test_create_task_goal_too_long() -> None:
+    r = client.post(
+        "/tasks",
+        json={
+            "repo_url": "https://github.com/example/project",
+            "goal": "a" * 2001,
         },
     )
 
